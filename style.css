@@ -46,7 +46,7 @@ body {
     flex-wrap: wrap; /* Позволяет меню переноситься на новую строку на телефонах */
 }
 
-/* ИСПРАВЛЕНО: Добавлен стиль для блока с логотипом и названием */
+/* Блок с логотипом и названием */
 .header-left {
     display: flex;
     align-items: center;
@@ -72,7 +72,7 @@ body {
 .site-title {
     margin: 0;
     font-size: 20px;
-    text-align: left; /* ИСПРАВЛЕНО: текст всегда прижат влево */
+    text-align: left; /* Текст прижат влево */
 }
 
 /* Главное меню на смартфонах */
@@ -228,11 +228,11 @@ body {
 
 /* Подвал */
 #footer {
-    width:
+    width: 100%; /* ИСПРАВЛЕНО: добавлено 100 */
+    background
 
 
-%;
-    background-color: #304b6b;
+olor: #304b6b;
     color: white;
 }
 
@@ -249,6 +249,7 @@ body {
    2. TABLETS AND DESKTOPS
    ================================= */
 
+/* ИСПРАВЛЕНО: убран лишний мусор ... */
 @media screen and (min-width: 701px) {
 
     /* Увеличиваем отступы по краям */
@@ -275,12 +276,12 @@ body {
         gap: 16px;
         width: auto; /* Возвращаем автоширину */
         margin-top: 0; /* Убираем отступ сверху */
-        margin-left: auto; /* ИСПРАВЛЕНО: гарантированно толкает меню вправо */
+        margin-left: auto; /* Толкает меню вправо */
     }
 
     .menu a {
         padding: 8px 0;
-        border-top: none;
+        border-top: none; /* Убираем полоски, которые были на телефоне */
         white-space: nowrap;
     }
 
@@ -293,6 +294,4 @@ body {
     #table table { font-size: 16px; }
     #table th, #table td { padding: 10px; }
     .container { padding: 20px; }
-} 100
-
-
+}
