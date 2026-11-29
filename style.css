@@ -14,7 +14,7 @@ body {
     background-color: #f2f5f8;
 }
 
-/* Общий контейнер */
+/* Общий контейнер (для контента) */
 .container {
     width: 100%;
     max-width: 960px;
@@ -22,12 +22,12 @@ body {
     padding: 15px;
 }
 
-/* ДОБАВЛЕНО: Переопределяем контейнеры шапки и подвала, чтобы они были на всю ширину экрана */
+/* ДОБАВЛЕНО: Шапка и подвал на всю ширину экрана */
 #header .container,
 #footer .container {
-    max-width: 100%; /* Растягиваем на всю ширину */
-    padding-left: 20px;
-    padding-right: 20px;
+    max-width: 100%; /* Отменяем ограничение в 960px */
+    padding-left: 20px; /* Отступ от левого края экрана */
+    padding-right: 20px; /* Отступ от правого края экрана */
 }
 
 /* Шапка */
@@ -39,13 +39,14 @@ body {
 
 .header-inner {
     display: flex;
-    flex-direction: row;
+    flex-direction: row; /* Лого и меню в одну строку */
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-between; /* Раздвигает логотип и меню по краям */
     gap: 12px;
+    flex-wrap: wrap; /* Позволяет меню переноситься на новую строку на узких экранах */
 }
 
-/* ДОБАВЛЕНО: Стили для левой части шапки (лого + заголовок) */
+/* ДОБАВЛЕНО: Блок с логотипом и названием */
 .header-left {
     display: flex;
     align-items: center;
@@ -70,7 +71,7 @@ body {
 .site-title {
     margin: 0;
     font-size: 20px;
-    text-align: right; /* На мобилках текст прижат вправо */
+    text-align: left; /* ИСПРАВЛЕНО: теперь текст всегда прижат влево */
 }
 
 /* Главное меню на смартфонах */
@@ -79,6 +80,8 @@ body {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
+    width: 100%; /* На мобильных меню занимает всю ширину под логотипом */
+    margin-top: 10px;
 }
 
 .menu a {
@@ -108,17 +111,9 @@ body {
 }
 
 /* На телефоне таблица идёт выше списка ссылок */
-#table {
-    order: 1;
-}
-
-#links {
-    order: 2;
-}
-
-#form {
-    order: 3;
-}
+#table { order: 1; }
+#links { order: 2; }
+#form { order: 3; }
 
 .block {
     width: 100%;
@@ -183,9 +178,7 @@ body {
     max-width: 550px;
 }
 
-.contact-form p {
-    margin: 0 0 18px;
-}
+.contact-form p { margin: 0 0 18px; }
 
 .contact-form label {
     display: inline-block;
@@ -213,13 +206,8 @@ body {
     border-radius: 4px;
 }
 
-.contact-form fieldset label {
-    margin-right: 15px;
-}
-
-.contact-form select[multiple] {
-    min-height: 150px;
-}
+.contact-form fieldset label { margin-right: 15px; }
+.contact-form select[multiple] { min-height: 150px; }
 
 .contact-form small {
     display: block;
@@ -230,16 +218,17 @@ body {
 .contact-form button {
     padding: 11px 24px;
     border: none;
-    border-radius: 4px;
+    border-radius:
+
+
+;
     background-color: #304b6b;
     color: white;
     font-size: 16px;
     cursor: pointer;
 }
 
-.contact-form button:hover {
-    background-color: #45688f;
-}
+.contact-form button:hover { background-color: #45688f; }
 
 /* Подвал */
 #footer {
@@ -249,9 +238,7 @@ body {
 }
 
 .footer-inner {
-
-
-padding-top: 15px;
+    padding-top: 15px;
     padding-bottom: 15px;
 }
 
@@ -263,10 +250,10 @@ padding-top: 15px;
    2. TABLETS AND DESKTOPS
    ================================= */
 
-/* ИСПРАВЛЕНО: убран мусор ... перед @media */
+/* ИСПРАВЛЕНО: убрана опечатка в медиа-запросе */
 @media screen and (min-width: 701px) {
 
-    /* ДОБАВЛЕНО: увеличиваем отступы в шапке и подвале для больших экранов */
+    /* Увеличиваем отступы в шапке и подвале для больших экранов */
     #header .container,
     #footer .container {
         padding-left: 40px;
@@ -275,22 +262,21 @@ padding-top: 15px;
 
     /* Шапка */
     .header-inner {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
+        flex-wrap: nowrap; /* Запрещаем перенос строк на больших экранах */
     }
 
     .site-title {
         font-size: 24px;
-        text-align: left; /* На больших экранах текст прижат влево */
     }
 
-    /* Меню горизонтальное */
+    /* Меню горизонтальное и прижато к правому краю */
     .menu {
         flex-direction: row;
         align-items: center;
         justify-content: flex-end;
         gap: 16px;
+        width: auto; /* Возвращаем автоширину */
+        margin-top: 0; /* Убираем отступ сверху */
     }
 
     .menu a {
@@ -306,34 +292,18 @@ padding-top: 15px;
     }
 
     /* Возвращаем исходный порядок секций */
-    #links {
-        order: 1;
-    }
+    #links { order: 1; }
+    #table { order: 2; }
+    #form { order: 3; }
 
-    #table {
-        order: 2;
-    }
-
-    #form {
-        order: 3;
-    }
-
-    .block {
-        margin-bottom: 35px;
-    }
+    .block { margin-bottom: 35px; }
 
     /* Таблица */
-    #table table {
-        font-size: 16px;
-    }
-
-    #table th,
-    #table td {
-        padding: 10px;
-    }
+    #table table { font-size: 16px; }
+    #table th, #table td { padding: 10px; }
 
     /* Контейнеры */
-    .container {
-        padding: 20px;
-    }
-}
+    .container { padding: 20px; }
+} 4px
+
+
